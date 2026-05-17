@@ -51,12 +51,12 @@ export function drawCollisionBox(ctx, element, shift) {
   ctx.fillRect(...collisionRect);
 }
 
-export function checkCollision(hamster, trees, callback) {
-  hamster.colliding = false;
+export function checkCollision(horse, trees, callback) {
+  horse.colliding = false;
   trees.forEach((tree) => {
-    const push = elementsIntersect(hamster, tree);
+    const push = elementsIntersect(horse, tree);
     if (push) {
-      callback(hamster, tree, push);
+      callback(horse, tree, push);
     }
   });
 }

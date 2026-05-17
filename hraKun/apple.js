@@ -2,7 +2,7 @@ import { ANIM } from "./anim.js";
 import { drawCollisionBox } from "./collision.js";
 import { zzfx } from "https://esm.sh/zzfx";
 
-export const coins = [
+export const apples = [
   {
     x: 400,
     y: 275,
@@ -20,13 +20,13 @@ export const coins = [
   },
 ];
 
-export function drawCoin(ctx, coin, shift, image) {
-  if (coin.collected) {
+export function drawapple(ctx, apple, shift, image) {
+  if (apple.collected) {
     return;
   }
-  drawCollisionBox(ctx, coin, shift);
+  drawCollisionBox(ctx, apple, shift);
 
-  const animation = ANIM.COIN;
+  const animation = ANIM.apple;
   const frame = Math.floor((Date.now() / 100) % animation.length);
   ctx.drawImage(
     image,
@@ -34,18 +34,18 @@ export function drawCoin(ctx, coin, shift, image) {
     0,
     512,
     512,
-    coin.x + shift.x + 25,
-    coin.y + shift.y - 25,
+    apple.x + shift.x + 25,
+    apple.y + shift.y - 25,
     50,
     50
   );
 }
 
-export function collectCoin(coin) {
-  if (coin.collected) {
+export function collectapple(apple) {
+  if (apple.collected) {
     return false;
   }
-  coin.collected = true;
+  apple.collected = true;
 
   zzfx(
     ...[

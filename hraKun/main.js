@@ -2,7 +2,7 @@ import { app, BrowserWindow } from "electron";
 
 function createWindow() {
   const win = new BrowserWindow({
-    title: "Hamster Run",
+    title: "Horse Run",
     width: 900,
     height: 700,
     icon: "icon.png",

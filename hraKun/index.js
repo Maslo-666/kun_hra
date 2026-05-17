@@ -1,16 +1,16 @@
-import { shift, moveCameraToHamster } from "./shift.js";
+import { shift, moveCameraToHorse } from "./shift.js";
 import { gameInfo } from "./game-info.js";
-import { hamster, drawHamster, handleHamster, jump } from "./hamster.js";
+import { horse, drawHorse, handleHorse, jump } from "./horse.js";
 import { trees, drawTree } from "./tree.js";
 import { checkCollision } from "./collision.js";
-import { coins, drawCoin, collectCoin } from "./coin.js";
-import { frogs, drawFrog, collideFrog, handleFrog } from "./frog.js";
+import { apples, drawApple, collectApple } from "./apple.js";
+import { shrews, drawShrew, collideShrew, handleShrew } from "./shrew.js";
 import { log } from "./log.js";
 
 const image = document.createElement("img");
-image.src = "hamster.png";
+image.src = "horse.png";
 
-function handleKeyboardControl(keys, gameInfo, hamster, trees) {
+function handleKeyboardControl(keys, gameInfo, horse, trees) {
   document.addEventListener("keydown", (e) => {
     e.preventDefault();
     if (!keys[e.code]) {
@@ -25,12 +25,12 @@ function handleKeyboardControl(keys, gameInfo, hamster, trees) {
           tree.x = 800 + i * 300;
           tree.passed = false;
         });
-        hamster.y = 300;
-        hamster.dy = 0;
+        horse.y = 300;
+        horse.dy = 0;
       }
     } else if (e.code === "Space") {
-      if (hamster.grounded) {
-        jump(hamster);
+      if (horse.grounded) {
+        jump(horse);
       }
     }
   });
@@ -51,44 +51,44 @@ document.addEventListener("DOMContentLoaded", () => {
   skyGradient.addColorStop(1, "#88aaff");
 
   const keys = {};
-  handleKeyboardControl(keys, gameInfo, hamster, trees);
+  handleKeyboardControl(keys, gameInfo, horse, trees);
 
   function loop() {
     //  Movement
     if (!gameInfo.gameOver) {
-      handleHamster(hamster, keys);
-      frogs.forEach((frog) => {
-        handleFrog(frog);
+      handleHorse(horse, keys);
+      shrews.forEach((shrew) => {
+        handleShrew(shrew);
       });
     }
-    checkCollision(hamster, trees, (hamster, tree, push) => {
-      hamster.colliding = true;
+    checkCollision(horse, trees, (horse, tree, push) => {
+      horse.colliding = true;
       if (Math.abs(push.xPush) > Math.abs(push.yPush)) {
-        hamster.y += push.yPush;
-        hamster.dy = 0;
+        horse.y += push.yPush;
+        horse.dy = 0;
         if (push.yPush <= 0) {
-          hamster.grounded = true;
+          horse.grounded = true;
         }
       } else {
-        hamster.x += push.xPush;
+        horse.x += push.xPush;
       }
     });
 
-    checkCollision(hamster, coins, (hamster, coin, push) => {
-      if (collectCoin(coin)) {
+    checkCollision(horse, apples, (horse, apple, push) => {
+      if (collectApple(apple)) {
         gameInfo.score++;
         scoreDiv.textContent = `SCORE: ${gameInfo.score}`;
       }
     });
 
-    checkCollision(hamster, frogs, (hamster, frog, push) => {
-      if (collideFrog(hamster, frog, push)) {
+    checkCollision(horse, shrews, (horse, shrew, push) => {
+      if (collideShrew(horse, shrew, push)) {
         gameInfo.lives--;
         livesDiv.textContent = `LIVES: ${gameInfo.lives}`;
       }
     });
 
-    //  Drawing
+    //  Draw
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     ctx.fillStyle = skyGradient;
@@ -97,30 +97,30 @@ document.addEventListener("DOMContentLoaded", () => {
     ctx.fillStyle = "green";
     ctx.fillRect(0, 320 + shift.y, canvas.width, 120);
 
-    drawHamster(ctx, hamster, gameInfo, shift, image);
+    drawHorse(ctx, horse, gameInfo, shift, image);
 
     trees.forEach((tree) => {
       drawTree(ctx, tree, shift, image);
     });
-    coins.forEach((coin) => {
-      drawCoin(ctx, coin, shift, image);
+    apples.forEach((apple) => {
+      drawApple(ctx, apple, shift, image);
     });
-    frogs.forEach((frog) => {
-      drawFrog(ctx, frog, shift, image);
+    shrews.forEach((shrew) => {
+      drawShrew(ctx, shrew, shift, image);
     });
 
-    moveCameraToHamster(hamster, shift);
+    moveCameraToHorse(horse, shift);
 
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
   const globalData = {
-    frogs,
+    shrews,
     log,
     keys,
     gameInfo,
-    hamster,
+    horse,
     trees,
   };
 
@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
   globalDataDiv.style.height = "500px";
   globalDataDiv.style.width = "100%";
   globalDataDiv.style.height = "100%";
-  globalDataDiv.style.backgroundColor = "#ccc";
+  globalDataDiv.style.backgroundColor = "#373a6d";
   globalDataDiv.style.whiteSpace = "pre-wrap";
   globalDataDiv.style.overflow = "auto";
   globalDataDiv.style.fontFamily = "monospace";

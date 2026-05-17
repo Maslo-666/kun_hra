@@ -1,6 +1,6 @@
 import { ANIM } from "./anim.js";
 import { drawCollisionBox } from "./collision.js";
-import { hurt } from "./hamster.js";
+import { hurt } from "./horse.js";
 import { log } from "./log.js";
 import { zzfx } from "https://esm.sh/zzfx";
 
@@ -8,7 +8,7 @@ const GROUND = 300;
 const GRAVITY = 0.5;
 const FROG_SPEED = 4;
 
-export const frogs = [
+export const shrews = [
   {
     x: 0,
     y: 300,
@@ -59,11 +59,11 @@ export const frogs = [
   },
 ];
 
-export function drawFrog(ctx, frog, shift, image) {
-  drawCollisionBox(ctx, frog, shift);
+export function drawShrew(ctx, shrew, shift, image) {
+  drawCollisionBox(ctx, shrew, shift);
 
-  const direction = frog.direction > 0 ? "RIGHT" : "LEFT";
-  const state = frog.ko ? "KO" : frog.grounded ? "IDLE" : "JUMP";
+  const direction = shrew.direction > 0 ? "RIGHT" : "LEFT";
+  const state = shrew.ko ? "KO" : shrew.grounded ? "IDLE" : "JUMP";
 
   const animation = ANIM.FROG[state][direction];
   const frame = Math.floor((Date.now() / 100) % animation.length);
@@ -73,65 +73,65 @@ export function drawFrog(ctx, frog, shift, image) {
     0,
     512,
     512,
-    frog.x + shift.x + 25,
-    frog.y + shift.y - 25,
+    shrew.x + shift.x + 25,
+    shrew.y + shift.y - 25,
     50,
     50
   );
 }
 
-export function collideFrog(hamster, frog, push) {
-  if (frog.ko) {
+export function collideShrew(horse, shrew, push) {
+  if (shrew.ko) {
     return false;
   }
   if (Math.abs(push.yPush) < Math.abs(push.xPush)) {
     if (push.yPush < 0) {
-      hamster.dy = -10;
-      koFrog(frog);
+      horse.dy = -10;
+      koShrew(shrew);
       return false;
     }
   }
 
   log.push = push;
-  return hurt(hamster);
+  return hurt(horse);
 }
 
-function koFrog(frog) {
-  frog.ko = true;
-  koFrogSound();
+function koShrew(shrew) {
+  shrew.ko = true;
+  koShrewSound();
 }
 
-export function handleFrog(frog) {
-  const dx = frog.direction;
-  if (frog.lastJump === undefined) {
-    frog.lastJump = Date.now() + Math.random() * 10000;
+export function handleShrew(shrew) {
+  const dx = shrew.direction;
+  if (shrew.lastJump === undefined) {
+    shrew.lastJump = Date.now() + Math.random() * 10000;
   }
 
-  if (Date.now() - frog.lastJump > 3000) {
-    if (!frog.ko) {
-      frog.lastJump = Date.now();
-      frog.dy = -15;
-      frog.grounded = false;
+  if (Date.now() - shrew.lastJump > 3000) {
+    if (!shrew.ko) {
+      shrew.lastJump = Date.now();
+      shrew.dy = -15;
+      shrew.grounded = false;
     }
   }
 
-  if (!frog.grounded) {
-    frog.dx = dx * FROG_SPEED;
-    frog.x += frog.dx;
+  if (!shrew.grounded) {
+    shrew.dx = dx * FROG_SPEED;
+    shrew.x += shrew.dx;
   }
-  frog.y += frog.dy;
-  frog.dy += GRAVITY;
-  if (frog.y > GROUND) {
-    frog.y = GROUND;
-    frog.dy = 0;
-    if (!frog.grounded) {
-      frog.grounded = true;
-      frog.direction = -frog.direction;
+  shrew.y += shrew.dy;
+  shrew.dy += GRAVITY;
+  if (shrew.y > GROUND) {
+    shrew.y = GROUND;
+    shrew.dy = 0;
+    if (!shrew.grounded) {
+      shrew.grounded = true;
+      shrew.direction = -shrew.direction;
     }
   }
 }
 
-function koFrogSound() {
+function koShrewSound() {
   zzfx(
     ...[
       3.6,

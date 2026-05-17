@@ -6,7 +6,7 @@ const GROUND = 300;
 const GRAVITY = 1;
 const HAMSTER_SPEED = 5;
 
-export const hamster = {
+export const horse = {
   x: 200,
   y: 300,
   dx: 0,
@@ -15,31 +15,31 @@ export const hamster = {
   collision: [15, -10, 72, 33],
 };
 
-export function hurt(hamster) {
-  if (hamster.invincible) {
+export function hurt(horse) {
+  if (horse.invincible) {
     return false;
   }
-  hamster.invincible = Date.now();
+  horse.invincible = Date.now();
 
   hurtSound();
   return true;
 }
 
-export function drawHamster(ctx, hamster, gameInfo, shift, image) {
-  if (hamster.invincible) {
+export function drawHorse(ctx, horse, gameInfo, shift, image) {
+  if (horse.invincible) {
     if (Math.random() < 0.5) {
       return;
     }
   }
 
-  const state = hamster.dx ? "RUN" : "IDLE";
-  const direction = hamster.direction > 0 ? "RIGHT" : "LEFT";
+  const state = horse.dx ? "RUN" : "IDLE";
+  const direction = horse.direction > 0 ? "RIGHT" : "LEFT";
 
   const animation = ANIM.HAMSTER[state][direction];
   const frame = Math.floor((Date.now() / 100) % animation.length);
   const shake = gameInfo.gameOver ? 100 - 50 : 0;
 
-  drawCollisionBox(ctx, hamster, shift);
+  drawCollisionBox(ctx, horse, shift);
 
   ctx.drawImage(
     image,
@@ -47,14 +47,14 @@ export function drawHamster(ctx, hamster, gameInfo, shift, image) {
     0,
     512,
     512,
-    hamster.x + shake * Math.random() + shift.x,
-    hamster.y - 55 + shake * Math.random() + shift.y,
+    horse.x + shake * Math.random() + shift.x,
+    horse.y - 55 + shake * Math.random() + shift.y,
     100,
     100
   );
 }
 
-export function handleHamster(hamster, keys) {
+export function handleHorse(horse, keys) {
   let dx = 0;
   if (keys.ArrowLeft || keys.KeyA) {
     dx--;
@@ -63,28 +63,28 @@ export function handleHamster(hamster, keys) {
     dx++;
   }
   if (dx) {
-    hamster.direction = dx;
+    horse.direction = dx;
   }
-  hamster.dx = dx * HAMSTER_SPEED;
-  hamster.y += hamster.dy;
-  hamster.x += hamster.dx;
-  hamster.dy += GRAVITY;
-  if (hamster.y > GROUND) {
-    hamster.y = GROUND;
-    hamster.dy = 0;
-    hamster.grounded = true;
+  horse.dx = dx * HAMSTER_SPEED;
+  horse.y += horse.dy;
+  horse.x += horse.dx;
+  horse.dy += GRAVITY;
+  if (horse.y > GROUND) {
+    horse.y = GROUND;
+    horse.dy = 0;
+    horse.grounded = true;
   }
 
-  if (hamster.invincible) {
-    if (Date.now() - hamster.invincible > 3000) {
-      delete hamster.invincible;
+  if (horse.invincible) {
+    if (Date.now() - horse.invincible > 3000) {
+      delete horse.invincible;
     }
   }
 }
 
-export function jump(hamster) {
-  hamster.dy = -20;
-  hamster.grounded = false;
+export function jump(horse) {
+  horse.dy = -20;
+  horse.grounded = false;
 }
 
 function hurtSound() {
